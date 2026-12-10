@@ -9,9 +9,13 @@ Parts of this code were written with the help of Claude (Anthropic); see the pap
 
 ## Quick start
 
-`notebook/mode_model_colab.ipynb` runs on Colab in about four minutes on a CPU. It reproduces the mode-model sampler
-result of the paper exactly (Fig. 4a), runs a small toy of mixing in draws from the true law, and redoes the analysis
-of the saved network run behind Fig. 7.
+`notebook/mode_model_colab.ipynb` runs on Colab on a CPU in about five minutes. Each section runs a small live toy and then loads the
+saved network results and prints the paper's numbers from them.
+
+1. Mode A: the mode-model sampler (Fig. 4a, reproduced exactly), then the saved sampler-only network chains.
+2. Mixing in draws from the true law: a mode-model toy, then the saved network run behind Fig. 7.
+3. Mode B and the coupling: a fast renderer mode model (`code/modemodel/renderer_toy.py`), then the ten saved
+   full-generator seeds (response to L, gap share, total light and the retrained against held sampler comparison).
 
 [Open in Colab](https://colab.research.google.com/github/tanvi-krishnan/conditional-generator-collapse/blob/main/notebook/mode_model_colab.ipynb)
 
@@ -36,12 +40,12 @@ python code/figures/gap_seeds.py 20                  # gap share and mean positi
 | `code/photonsim/src/` | Full-generator chains: sampler (mixture density network, `shower_sampler.py`), renderer training (`train_shower.py`), training data from the previous generation (`gen_from_kernel.py`), evaluation at the reference source (`sep_test.py`) |
 | `code/photonsim/jobs/` | Slurm drivers. `overlay_chain.sbatch` runs one chain; `cannon_hold.sbatch` holds the sampler at the truth; `overlay_chain_fresh.sbatch` mixes in new PPC simulations |
 | `code/sampler_only/` | Sampler-only chains: `tail_scan_stop.py` (early stopping and fixed steps, Fig. 4), `sampler_alpha.py` (draws from the true law mixed in, Fig. 7) |
-| `code/modemodel/` | Mode model: `modemodel.py` (sampler, Figs. 2 and 4), `andy/solvable_shape.py` and `andy/linear_toy.py` (renderer, Figs. 5, 6 and 10) |
+| `code/modemodel/` | Mode model: `modemodel.py` (sampler, Figs. 2 and 4), `andy/solvable_shape.py` and `andy/linear_toy.py` (renderer, Figs. 5, 6 and 10), `renderer_toy.py` (binned, faster renderer toy for the notebook) |
 | `code/figures/` | Figure scripts and the seed statistics |
 | `results/chains_dec4/`, `results/seeds/` | Per-generation evaluation (`sep.json`) of every full-generator chain and seed |
 | `results/scratch_dec4/` | Sampler-only scans, light profiles, controls |
 | `results/modemodel/` | Mode-model runs |
-| `results/sampler_alpha/` | True-data run, 128 seeds, 40 generations |
+| `results/sampler_alpha/` | Sampler-only run with draws from the true law mixed in, 128 seeds, 40 generations |
 | `results/ref_overlay/` | PPC light maps at the reference source (Fig. 3) |
 
 ## Rerunning the chains
