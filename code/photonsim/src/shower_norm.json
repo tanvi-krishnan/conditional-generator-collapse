@@ -1,0 +1,62 @@
+{
+ "log10e": [
+  2.0,
+  6.0
+ ],
+ "deg": 3,
+ "inputs": [
+  "log_brightness",
+  "depth_m",
+  "length_m"
+ ],
+ "n_showers": 28672,
+ "tables": [
+  "/n/holylfs05/LABS/arguelles_delgado_lab/Everyone/tkrishnan/9520_collapse/photonsim/data/tables_1PeV/fluka_b0_n4096",
+  "/n/holylfs05/LABS/arguelles_delgado_lab/Everyone/tkrishnan/9520_collapse/photonsim/data/tables_1PeV/fluka_b1_n4096",
+  "/n/holylfs05/LABS/arguelles_delgado_lab/Everyone/tkrishnan/9520_collapse/photonsim/data/tables_1PeV/fluka_b2_n4096",
+  "/n/holylfs05/LABS/arguelles_delgado_lab/Everyone/tkrishnan/9520_collapse/photonsim/data/tables_1PeV/fluka_b3_n4096",
+  "/n/holylfs05/LABS/arguelles_delgado_lab/Everyone/tkrishnan/9520_collapse/photonsim/data/tables_1PeV/fluka_b4_n4096",
+  "/n/holylfs05/LABS/arguelles_delgado_lab/Everyone/tkrishnan/9520_collapse/photonsim/data/tables_1PeV/fluka_b5_n4096",
+  "/n/holylfs05/LABS/arguelles_delgado_lab/Everyone/tkrishnan/9520_collapse/photonsim/data/tables_1PeV/fluka_b6_n4096"
+ ],
+ "mu": [
+  [
+   0.0019423690236279492,
+   -0.03465344085022065,
+   0.235166534447628,
+   -0.6720255440555889
+  ],
+  [
+   0.035160795458929694,
+   -0.4842946643021616,
+   2.8569764545204714,
+   0.01877710130497716
+  ],
+  [
+   0.008894109579348473,
+   -0.14937386772129627,
+   0.9329387281034623,
+   0.2809436886689472
+  ]
+ ],
+ "log_sigma": [
+  [
+   -0.011000967400824069,
+   0.16273564392022896,
+   -1.1301172165241269,
+   -0.4030021767404028
+  ],
+  [
+   0.0672532046978554,
+   -0.7904125584291468,
+   2.840570471906719,
+   -2.765244823463509
+  ],
+  [
+   0.12017268909928577,
+   -1.3869397716816398,
+   4.916208228859216,
+   -5.996715549947792
+  ]
+ ]
+}

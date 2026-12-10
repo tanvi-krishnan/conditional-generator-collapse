@@ -1,0 +1,26 @@
+# Environment for the photonsim code (9.520 model-collapse project).
+# Versions are the ones every result so far was produced with (conda env "candela-9520" on Cannon).
+# Two parts are not on PyPI and are set up by hand (see README.md): candela (private repo, put on
+# PYTHONPATH) and the PPC binary built inside it for the GPU in use.
+
+[project]
+name = "photonsim-9520"
+version = "0.1.0"
+description = "Self-training (model collapse) study of candela, a neural surrogate of IceCube photon simulation, with FLUKA hadronic showers and tau double cascades"
+readme = "README.md"
+requires-python = "==3.11.*"
+authors = [{ name = "Tanvi Krishnan" }, { name = "Miaochen (Andy) Jin" }]
+dependencies = [
+    # CUDA 12.6 build: pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cu126
+    "torch==2.14.1",
+    "numpy==2.4.6",
+    "scipy==1.17.1",
+    "pyarrow==26.0.0",
+    "zstandard==0.25.0",
+    "tqdm==4.70.1",
+    "matplotlib==3.11.2",
+    "acem==0.1.2",          # FLUKA shower parametrization (Crawshaw et al.), valid to 1 PeV
+]
+
+[tool.setuptools]
+packages = []               # scripts are run directly (python src/<script>.py), nothing is installed
