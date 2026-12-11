@@ -3,7 +3,7 @@
   python plot_sampler_alpha.py IN.json OUT.png
 
 (a) long share / truth against generation: median over seeds, each alpha (no spread bands).
-    Dashed: floor c alpha / (1 - c (1 - alpha)) of Prop. 5, with c FITTED by least squares to the plateau
+    Dashed: floor c alpha / (1 - c (1 - alpha)) of Prop. 2, with c FITTED by least squares to the plateau
     (median over seeds, averaged over generations K-9..K) for alpha in {0.1, 0.25, 0.5}.
 (b) plateau against alpha: median over seeds averaged over generations K-9..K, error bar the 16th to 84th
     percentile of that quantity over 2000 bootstrap resamples of the seeds (c refit in each resample), with the

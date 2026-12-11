@@ -1,4 +1,4 @@
-"""Gap share (the paper's definition) and mean position over the ten seeds at a generation."""
+"""Gap share (light 20 to 40 m along the axis, as a share of PPC's near-axis light) and mean position over the ten seeds at a generation."""
 import json, sys, numpy as np
 from pathlib import Path
 G = int(sys.argv[1]) if len(sys.argv) > 1 else 20
@@ -8,7 +8,7 @@ def path(kind, s):
     return Path("results") / ("chains_dec4" if s == 0 else "seeds/ward_s1" if s == 1 else "seeds/cannon") / n / f"round{G}" / "sep.json"
 Es = ("10000", "100000", "1e+06")
 def metr(sj):
-    le = np.array(sj["l_edges"]); x = 0.5 * (le[1:] + le[:-1]); w = np.diff(le); g = (x > 14) & (x < 25.5)
+    le = np.array(sj["l_edges"]); x = 0.5 * (le[1:] + le[:-1]); w = np.diff(le); g = (x > 20) & (x < 40)
     gap = np.mean([(np.array(sj["cells"][f"{E}|40"]["candela"]["profile"]) * w)[g].sum() / (np.array(sj["cells"][f"{E}|40"]["ppc"]["profile"]) * w).sum() for E in Es])
     gap_ppc = np.mean([(np.array(sj["cells"][f"{E}|40"]["ppc"]["profile"]) * w)[g].sum() / (np.array(sj["cells"][f"{E}|40"]["ppc"]["profile"]) * w).sum() for E in Es])
     mean = np.mean([sj["cells"][f"{E}|40"]["candela"]["mean_l"] for E in Es]); mean_ppc = np.mean([sj["cells"][f"{E}|40"]["ppc"]["mean_l"] for E in Es])

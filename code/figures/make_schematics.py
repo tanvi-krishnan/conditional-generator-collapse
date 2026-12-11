@@ -55,7 +55,7 @@ def arrow(x0, y0, x1, y1, c=INK):
 
 
 W, H = 2.6, 0.85
-box(0.2, 2.45, W, H, "physics law\n" r"$\pi_0(\theta)$", "#eeeeee", GREY)
+box(0.2, 2.45, W, H, "physics law\n" r"$\pi_\star(\theta)$", "#eeeeee", GREY)
 box(3.7, 2.45, W, H, "full simulation\n(PPC)", "#eeeeee", GREY)
 box(7.1, 2.45, 2.8, H, "true events\n" r"$(\theta, n)$", "#eeeeee", GREY)
 box(0.2, 1.0, W, H, "sampler\n" r"$\pi_k(\theta)$", "#dbe5f5", BLUE)
@@ -95,8 +95,8 @@ L = np.exp(M.U)
 fig, axs = plt.subplots(1, 2, figsize=(5.5, 2.34), gridspec_kw={"wspace": 0.28})
 ax = axs[0]
 for j in range(len(B)):
-    ax.plot(L, th[j] * B[j], color=GREY, lw=0.6, alpha=0.8, label=r"weighted modes $\theta_j b_j(L)$" if j == 0 else None)
-ax.axhline(-lz, color=GREY, lw=1.0, ls="--", label=r"normalisation $-\log Z$")
+    ax.plot(L, th[j] * B[j], color=GREY, lw=0.6, alpha=0.8, label=r"weighted modes $\beta_j b_j(L)$" if j == 0 else None)
+ax.axhline(-lz, color=GREY, lw=1.0, ls="--", label=r"normalization $-\log Z$")
 ax.plot(L, th @ B - lz, color=BLUE, lw=2, label=r"their sum: $\log\pi(L)$")
 ax.plot(L, np.log(truth), color=INK, lw=1.2, ls=":", label="truth")
 ax.set_xscale("log"); ax.set_xlim(0.2, 100); ax.set_ylim(-9, 7.5); ax.set_yticks(range(-8, 1, 2))

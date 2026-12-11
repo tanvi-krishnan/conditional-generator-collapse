@@ -48,7 +48,7 @@ results/           saved outputs that every figure and number is drawn from
 | File | What it does | Paper |
 |---|---|---|
 | `code/modemodel/modemodel.py` | Sampler mode model, c_j = 1 - (1 - eta h_j)^T | Figs. 2, 4 |
-| `code/modemodel/linear_toy.py` | Renderer mode model, one generation | Fig. 2, App. C |
+| `code/modemodel/linear_toy.py` | Renderer mode model, one generation | Fig. 2, App. D |
 | `code/modemodel/solvable_shape.py` | Renderer mode model over generations (common, rare, measured) | Figs. 5, 6 |
 | `code/modemodel/renderer_toy.py` | Faster version of `solvable_shape.py` for the notebook | notebook Sec. 3a |
 | `code/modemodel/solvable_sampler.py` | Sampler mode model with global and local modes | not in the paper |

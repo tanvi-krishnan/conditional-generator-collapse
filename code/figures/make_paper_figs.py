@@ -279,7 +279,7 @@ ax = axs[0]
 ax.plot(lc, ppc / norm_, color=COL["ppc"], lw=2, label="PPC")
 for k, a in (("0", 0.35), ("10", 0.65), ("20", 1.0)):
     ax.plot(lc, dens(prof["chains"]["held"][k]["prof40"]) / norm_, color=COL["held"], alpha=a, lw=1.5, label=f"gen. {k}")
-ax.axvspan(40 / 3, 80 / 3, color=COL["grey"], alpha=0.12, lw=0)
+ax.axvspan(20, 40, color=COL["grey"], alpha=0.12, lw=0)
 ax.set_xlim(-10, 105); ax.set_ylim(0, 1.3); ax.set_xlabel("position along the axis [m]"); ax.set_ylabel("light near the axis (relative)")
 ax.legend(loc="lower right", bbox_to_anchor=(1.0, 0.06), borderaxespad=0.2, handlelength=1.4, labelspacing=0.3); tag(ax, "(a)")
 ax = axs[1]
@@ -292,6 +292,7 @@ for ch in ("flat", "held"):
 ax.axhline(1, color=COL["grey"], lw=0.8, ls=":")
 ax.set_xlabel("generation"); ax.set_ylabel("response to $L$ at 40 m"); gen_axis(ax); ax.set_ylim(0, 1.12); ax.set_yticks([0, 0.2, 0.4, 0.6, 0.8, 1.0])
 ax.legend(loc="lower left", bbox_to_anchor=(0.03, 0.0), fontsize=5.5, labelspacing=0.25, handlelength=2.6, borderaxespad=0.3); tag(ax, "(b)")
+# Seed-0 gap from profiles.json, older window (not the 20 to 40 m gap quoted in the paper: see gap_seeds.py)
 for ch in CH:
     NUM[f"gap_{ch}"] = {k: v["gap"] for k, v in prof["chains"][ch].items()}
 NUM["gap_ppc"] = prof["chains"]["held"]["0"]["gap_ppc"]
@@ -332,7 +333,7 @@ ax = axs[1]
 ax.plot(lc, ppc / norm_, color=COL["ppc"], lw=2, label="full simulation (PPC)")
 for ch in ("held", "thin"):
     ax.plot(lc, dens(prof["chains"][ch]["20"]["prof40"]) / norm_, color=COL[ch], lw=1.5, label=f"generation 20, {LAB[ch].split(', ')[1]}")
-ax.axvspan(40 / 3, 80 / 3, color=COL["grey"], alpha=0.12, lw=0)
+ax.axvspan(20, 40, color=COL["grey"], alpha=0.12, lw=0)
 ax.set_xlim(-10, 80); ax.set_ylim(0, 1.25); ax.set_xlabel("position along the axis [m]"); ax.set_ylabel("light near the axis")
 tag(ax, "(b)")
 ax = axs[2]
