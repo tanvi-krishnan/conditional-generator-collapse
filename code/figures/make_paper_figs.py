@@ -298,7 +298,7 @@ for ch in CH:
 NUM["gap_ppc"] = prof["chains"]["held"]["0"]["gap_ppc"]
 save(fig, "fig_modeB")
 
-# ------------------------------------------------------------------ Fig. 8 (appendix): controls
+# ------------------------------------------------------------------ Fig. 9 (appendix): controls
 ct = json.loads((SC / "control_test.json").read_text())["groups"]
 panels = [("separation $L$ [m]", ["L < 5 m", "L 5-20 m", "L 20-50 m", "L > 50 m"], ["<5", "5–20", "20–50", ">50"]),
           ("energy [TeV]", ["E < 3 TeV", "E 3-30 TeV", "E 30-300 TeV", "E > 300 TeV"], ["<3", "3–30", "30–300", ">300"]),
@@ -353,7 +353,7 @@ axs[2].legend(HH[3:], ["network", "mode model"], loc="lower left", fontsize=6, h
 NUM["sampler_tail_hist"] = hs["tail"]
 save(fig, "fig_coupling")
 
-# ------------------------------------------------------------------ Fig. 9 (appendix): fixed design
+# ------------------------------------------------------------------ Fig. 10 (appendix): fixed L
 fig, axs = plt.subplots(1, 3, figsize=(5.5, 1.69), gridspec_kw={"wspace": 0.62})
 lab2 = {"held": "$L$ redrawn each generation", "fixedL": "each source keeps its $L$"}
 ax = axs[0]
