@@ -13,7 +13,7 @@ Also the one-line version: p' = n_long / (N + a).
 import json, sys
 from pathlib import Path
 import numpy as np
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "photonsim" / "src"))
 import separation as SEP
 
 G = 400; u = np.linspace(np.log(0.2), np.log(120), G); du = u[1] - u[0]; Lg = np.exp(u)

@@ -103,8 +103,8 @@ ax.set_xscale("log"); ax.set_xlim(0.2, 100); ax.set_ylim(-9, 7.5); ax.set_yticks
 ax.set_xlabel("separation $L$ [m]"); ax.set_ylabel(r"$\log\pi(L)$ (per unit $\ln L$)"); ax.legend(loc="upper left", fontsize=6, handlelength=1.5, borderaxespad=0.3, labelspacing=0.3)
 ax.text(0.0, 1.02, "(a)", transform=ax.transAxes, fontsize=9, fontweight="bold", va="bottom")
 ax = axs[1]
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "modemodel" / "andy"))
-import linear_toy as LT                                                         # Andy's renderer (WARD photonsim/checks)
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "modemodel"))
+import linear_toy as LT                                                         # mode-model renderer (code/modemodel)
 xf = np.linspace(-10, 70, 801)
 FF = np.concatenate([np.exp(-0.5 * ((xf[:, None] - LT.CX) / 3.0) ** 2), np.ones((len(xf), 1))], 1)    # [x, 18], his modes
 w40 = LT.V_TRUE + (LT.gu(40.0) @ LT.D_TRUE)[0]; w2 = LT.V_TRUE + (LT.gu(2.0) @ LT.D_TRUE)[0]

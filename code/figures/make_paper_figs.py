@@ -1,13 +1,13 @@
-"""Print-size version of make_paper_figs_seeds.py (5.5 in wide, 7-8.5 pt). Mode A = old block with the scatter."""
-"""Figures and quoted numbers for the paper (9520_collapse/paper).
+"""Figures and quoted numbers for the paper.
 
   python make_paper_figs.py OUT_DIR
 
-Inputs (all under 9520_collapse):
-  andy_ward/chains_dec4/<chain>/round<k>/sep.json   per-round light at fixed L (copied from WARD, Dec 4)
-  andy_ward/scratch_dec4/*.json                     Andy's summaries: profiles, sampler_hist, control_test, scans
-  andy_ward/ref_overlay/L{2,40}/E1e5/fluka/          PPC reference maps (setup figure)
-  modemodel/sampler_final.json, renderer_final.json the mode model (modemodel.py)
+Inputs (all under results/):
+  chains_dec4/<chain>/round<k>/sep.json   per-generation light at fixed L, seed 0
+  seeds/                                  the same for seeds 1-9
+  scratch_dec4/*.json                     summaries: profiles, sampler_hist, control_test, scans
+  ref_overlay/L{2,40}/E1e5/fluka/         PPC reference maps (setup figure)
+  modemodel/                              mode-model runs
 Writes fig_setup, fig_modeA, fig_modeB, fig_controls, fig_coupling, fig_fixedL (.png) and numbers.json.
 """
 import json, sys
@@ -98,7 +98,7 @@ def light40(s):
 
 
 def resp40(s):
-    """Response at 40 m near the axis (as in Andy's ft_fixed.py): least-squares slope of candela's change of the near-axis light per bin between
+    """Response at 40 m near the axis (as in ft_fixed.py): least-squares slope of candela's change of the near-axis light per bin between
     L = 0.2 m and L = 40 m on PPC's change, mean over the three energies (1 = all of the true dependence, 0 = none)."""
     v = []; w = np.diff(np.asarray(s["l_edges"]))                 # profiles are per metre: weight by bin width
     for E in sorted({c["E"] for c in s["cells"].values()}):
@@ -124,8 +124,8 @@ NUM["meanl40_ppc"] = meanl40(SEP["held"][1][0], "ppc")
 NUM["meanl_ppc_by_L"] = {str(L): float(np.mean([c["ppc"]["mean_l"] for c in SEP["held"][1][0]["cells"].values() if c["L"] == L]))
                          for L in (0.2, 2.0, 10.0, 40.0)}
 
-# Seeds 0-9 of the held and retrained chains: seed 0 is Andy's (WARD), seed 1 ran on WARD (copied to overlay_runs/ward_s1),
-# seeds 2-9 ran on Cannon (overlay_runs/9520_collapse/photonsim/data/overlay_chains). Median and 16-84% over seeds, drawn where at least MIN_SEEDS seeds exist.
+# Seeds 0-9 of the held and retrained chains: seed 0 is in results/chains_dec4, seed 1 in results/seeds/ward_s1,
+# seeds 2-9 in results/seeds/cannon. Median and 16-84% over seeds, drawn where at least MIN_SEEDS seeds exist.
 SEED_DIR = {1: B / "seeds" / "ward_s1", **{s: B / "seeds" / "cannon" for s in range(2, 10)}}
 MIN_SEEDS = 6
 
@@ -150,7 +150,7 @@ def net_seeds(ax, ch, lab):
     ax.fill_between(ks, lo, hi, color=COL[ch], alpha=0.18, lw=0)
     NUM[f"resp40_seeds_{ch}"] = {str(k): {"median": m, "lo": a, "hi": b, "n": len(r[k])} for k, m, a, b in zip(ks, med, lo, hi)}
 
-# ------------------------------------------------------------------ Fig. 1: setup
+# ------------------------------------------------------------------ Fig. 3: setup
 ref = B / "ref_overlay"
 fig = plt.figure(figsize=(5.5, 1.82))
 gs = fig.add_gridspec(1, 5, width_ratios=[1, 1, 0.05, 0.82, 1.0], wspace=0.08)
@@ -191,18 +191,18 @@ for a_ in fig.axes:
             t_.set_fontsize(7)
 save(fig, "fig_setup")
 
-# ------------------------------------------------------------------ Fig. 2: mode A
+# ------------------------------------------------------------------ Fig. 4: mode A
 sc1 = json.loads((SC / "scan1.json").read_text()); s600 = json.loads((SC / "scan_stop600.json").read_text())
 mm = json.loads((MM / "sampler_final_v2b.json").read_text())   # v2 adds hist_mean (density averaged over the 16 seeds)
-# Andy's mode-model renderer (WARD, photonsim/checks): solvable_shape.py (N = 1024, T = 40000, 4 seeds; arms common, rare,
+# Mode-model renderer: code/modemodel/solvable_shape.py (N = 1024, T = 40000, 4 seeds; arms common, rare,
 # measured = fed the thinning chain's sampler draws) and linear_toy.py (N = 256, 8 seeds, T scanned, fixed design).
-SV = json.loads((MM / "andy" / "solvable_shape.json").read_text())
-LTOY = json.loads((MM / "andy" / "linear_toy.json").read_text())
+SV = json.loads((MM / "solvable_shape.json").read_text())
+LTOY = json.loads((MM / "linear_toy.json").read_text())
 SVARM = {"flat": "common", "held": "rare", "thin": "measured"}
 
 
 def toy(ax, ch, c, lab=None):
-    """Mean over seeds of the mode model's response at 40 m (Andy's solvable_shape.py). The range of the 4 seeds goes to
+    """Mean over seeds of the mode model's response at 40 m (solvable_shape.py). The range of the 4 seeds goes to
     numbers.json only: drawn, it overlapped the network's seed band."""
     r = np.array([[g["s"] for g in run] for run in SV["arms"][SVARM[ch]]]); gg = np.arange(r.shape[1])
     ax.plot(gg, r.mean(0), ls=DASH, color=c, lw=1.4, label=lab)
@@ -270,7 +270,7 @@ fig.legend(HL, LL, loc="upper center", bbox_to_anchor=(0.5, 1.0), ncol=5, fontsi
            handletextpad=0.4, labelspacing=0.15, borderpad=0.1, borderaxespad=0.0)
 save(fig, "fig_modeA")
 
-# ------------------------------------------------------------------ Fig. 3: mode B (sampler held)
+# ------------------------------------------------------------------ Fig. 5: mode B (sampler held)
 prof = json.loads((SC / "profiles.json").read_text()); le = np.array(prof["l_edges"]); lc = 0.5 * (le[1:] + le[:-1]); w = np.diff(le)
 dens = lambda p: np.asarray(p)                                  # stored profiles are already light per metre
 ppc = dens(prof["ppc40"]); norm_ = ppc[(lc > -10) & (lc < 80)].max()
@@ -297,7 +297,7 @@ for ch in CH:
 NUM["gap_ppc"] = prof["chains"]["held"]["0"]["gap_ppc"]
 save(fig, "fig_modeB")
 
-# ------------------------------------------------------------------ Fig. 4: controls
+# ------------------------------------------------------------------ Fig. 8 (appendix): controls
 ct = json.loads((SC / "control_test.json").read_text())["groups"]
 panels = [("separation $L$ [m]", ["L < 5 m", "L 5-20 m", "L 20-50 m", "L > 50 m"], ["<5", "5–20", "20–50", ">50"]),
           ("energy [TeV]", ["E < 3 TeV", "E 3-30 TeV", "E 30-300 TeV", "E > 300 TeV"], ["<3", "3–30", "30–300", ">300"]),
@@ -317,7 +317,7 @@ toplegend(fig, *axs[0].get_legend_handles_labels(), ncol=3, top=0.80)
 NUM["controls"] = {key: {k: [v["tv"], v["tv_lo"], v["tv_hi"], v["n"]] for k, v in ct[key].items()} for key in ct}
 save(fig, "fig_controls")
 
-# ------------------------------------------------------------------ Fig. 5: coupling
+# ------------------------------------------------------------------ Fig. 6: coupling
 hs = json.loads((SC / "sampler_hist.json").read_text()); e = np.array(hs["edges"]); dl = np.diff(np.log10(e))
 fig, axs = plt.subplots(1, 3, figsize=(5.5, 1.91), gridspec_kw={"wspace": 0.5})
 ax = axs[0]
@@ -352,7 +352,7 @@ axs[2].legend(HH[3:], ["network", "mode model"], loc="lower left", fontsize=6, h
 NUM["sampler_tail_hist"] = hs["tail"]
 save(fig, "fig_coupling")
 
-# ------------------------------------------------------------------ Fig. 6 (appendix): fixed design
+# ------------------------------------------------------------------ Fig. 9 (appendix): fixed design
 fig, axs = plt.subplots(1, 3, figsize=(5.5, 1.69), gridspec_kw={"wspace": 0.62})
 lab2 = {"held": "$L$ redrawn each generation", "fixedL": "each source keeps its $L$"}
 ax = axs[0]

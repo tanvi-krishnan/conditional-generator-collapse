@@ -1,4 +1,4 @@
-"""Mode model of self-training (paper Sec. 4, Fig. 6): a sampler and a renderer linear in their weights,
+"""Mode model of self-training (paper Sec. 4 and App. A, Figs. 2 and 4): a sampler and a renderer linear in their weights,
 each refit from a flat start by T plain gradient steps in every generation.
 
   python modemodel.py sampler OUT.json [--T 200 500 30000] [--seeds 16] [--eta 0.02]

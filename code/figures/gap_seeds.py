@@ -1,4 +1,4 @@
-"""Gap share (Andy's definition) and mean position over the ten seeds at a generation."""
+"""Gap share (the paper's definition) and mean position over the ten seeds at a generation."""
 import json, sys, numpy as np
 from pathlib import Path
 G = int(sys.argv[1]) if len(sys.argv) > 1 else 20

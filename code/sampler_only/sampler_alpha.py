@@ -1,7 +1,7 @@
-"""Sampler-only chains with fresh real data (copy of Andy's scratch/tail_scan_stop.py with --alpha added).
+"""Sampler-only chains with draws from the true law mixed in (tail_scan_stop.py with --alpha added).
 
 Each round k >= 1, round(alpha N) of the N training draws (a random subset, new every round) are replaced by
-fresh true draws, as in the full-generator chains (gen_from_kernel.py --fresh). Everything else is unchanged.
+new draws from the true law, as in the full-generator chains (gen_from_kernel.py --fresh). Everything else is unchanged.
 
   SRC=<photonsim/src> python sampler_alpha.py OUT.json --f 0.02 --alpha 0 0.05 0.1 0.25 --seeds 32 --rounds 20
 

@@ -1,4 +1,4 @@
-"""Small, fast version of the mode-model renderer chain (andy/solvable_shape.py) for the Colab notebook.
+"""Small, fast version of the mode-model renderer chain (solvable_shape.py) for the Colab notebook.
 
 Same renderer, truth, step size and arms as solvable_shape.py; two changes make it run in about a minute on a CPU:
   * the N separations of a generation are binned on a grid of NB points in u = ln(1 + L) and trained as weighted
@@ -14,7 +14,7 @@ Arms, the renderer told L = 40 m after every generation:
 import json, sys
 from pathlib import Path
 import numpy as np
-sys.path.insert(0, str(Path(__file__).resolve().parent / "andy"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import linear_toy as LT
 
 ARMS = ("common", "rare", "measured")
